@@ -53,7 +53,7 @@ body {
   font-family: var(--font-sans);
   color: var(--color-text-dark);
   background-color: #0A0808;
-  background-image: url('/assets/Fundo.png');
+  background-image: url('/assets/Natal LeTable.png');
   background-attachment: fixed;
   background-position: center center;
   background-repeat: no-repeat;
@@ -637,7 +637,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
 }
 
@@ -668,6 +668,7 @@ section {
 
 .service-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
