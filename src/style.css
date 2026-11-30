@@ -5,20 +5,20 @@
 
 :root {
   /* Cores Principais */
-  --color-primary: #0C2318;      /* Verde Pinheiro Escuro / Evergreen */
-  --color-primary-light: #163828;
+  --color-primary: #FFF7E9;      /* Marfim Quente Nobre */
+  --color-primary-light: #FFF0D6;
   --color-wine: #4A0E17;         /* Vinho / Burgundy Nobre */
   --color-wine-dark: #2F090E;
   --color-gold: #C5A059;         /* Ouro Champanhe */
   --color-gold-light: #E7CFA0;
   --color-gold-hover: #AF8943;
-  --color-bg-light: #FAF8F5;     /* Creme Quente Marfim */
-  --color-bg-card: #FFFFFF;
-  --color-text-dark: #262422;    /* Grafite Quente Elegante */
-  --color-text-muted: #6B6560;
-  --color-text-light: #F4EFEB;
-  --color-border: #E8E2D9;
-  --color-border-gold: rgba(197, 160, 89, 0.4);
+  --color-bg-light: transparent;
+  --color-bg-card: rgba(22, 16, 18, 0.82);
+  --color-text-dark: #FFF7E9;    /* Marfim Quente */
+  --color-text-muted: #E2D7C5;   /* Marfim Suave Acolhedor */
+  --color-text-light: #FFF7E9;
+  --color-border: rgba(197, 160, 89, 0.25);
+  --color-border-gold: rgba(197, 160, 89, 0.45);
 
   /* Fontes */
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -52,10 +52,16 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--color-text-dark);
-  background-color: var(--color-bg-light);
+  background-color: #0A0808;
+  background-image: url('/assets/Fundo.png');
+  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 img {
@@ -119,10 +125,10 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(250, 248, 245, 0.94);
+  background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
   transition: var(--transition);
 }
 
@@ -131,6 +137,15 @@ button {
   align-items: center;
   justify-content: space-between;
   height: 80px;
+}
+
+.brand-logo-img {
+  height: 60px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  display: block;
+  transition: var(--transition);
 }
 
 .brand-logo {
@@ -186,7 +201,7 @@ button {
 .desktop-nav a {
   font-size: 0.92rem;
   font-weight: 500;
-  color: var(--color-text-dark);
+  color: #FFF7E9;
   position: relative;
   padding: 6px 0;
 }
@@ -207,7 +222,7 @@ button {
 }
 
 .desktop-nav a:hover {
-  color: var(--color-gold-hover);
+  color: var(--color-gold-light);
 }
 
 .mobile-menu-btn {
@@ -220,7 +235,7 @@ button {
 .mobile-menu-btn span {
   width: 24px;
   height: 2px;
-  background-color: var(--color-primary);
+  background-color: #FFF7E9;
   transition: var(--transition);
 }
 
@@ -230,7 +245,9 @@ button {
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--color-bg-card);
+  background: rgba(18, 14, 16, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   padding: 24px;
   box-shadow: var(--shadow-lg);
   border-bottom: 2px solid var(--color-gold);
@@ -266,6 +283,8 @@ button {
   transition: var(--transition);
   text-align: center;
   white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .btn-sm {
@@ -298,13 +317,13 @@ button {
 
 .btn-outline {
   border: 1.5px solid var(--color-gold);
-  color: var(--color-primary);
+  color: #FFF7E9;
   background-color: transparent;
 }
 
 .btn-outline:hover {
   background-color: var(--color-gold);
-  color: #FFFFFF;
+  color: #1A1416;
   transform: translateY(-2px);
 }
 
@@ -325,6 +344,8 @@ button {
   background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4);
   color: #FFFFFF;
   box-shadow: 0 8px 24px rgba(221, 42, 123, 0.3);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .btn-insta:hover {
@@ -387,8 +408,7 @@ section {
    ============================================================ */
 .hero-section {
   padding: 100px 0 80px 0;
-  background: radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.08) 0%, transparent 60%),
-              linear-gradient(180deg, #F6F2EA 0%, #FAF8F5 100%);
+  background: transparent;
   border-bottom: none;
   overflow: hidden;
 }
@@ -418,7 +438,7 @@ section {
   background-color: rgba(197, 160, 89, 0.15);
   border: 1px solid var(--color-gold);
   border-radius: var(--radius-pill);
-  color: var(--color-wine);
+  color: #FFF7E9;
   font-size: 0.88rem;
   font-weight: 600;
   margin-bottom: 24px;
@@ -479,7 +499,7 @@ section {
   gap: 10px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: #FFF7E9;
 }
 
 .feature-item i {
@@ -499,12 +519,14 @@ section {
    APRESENTAÇÃO / MENSAGEM EMOCIONAL
    ============================================================ */
 .intro-section {
-  background: linear-gradient(180deg, #FAF8F5 0%, #F6F2EA 100%);
+  background: transparent;
   padding: 70px 0;
 }
 
 .intro-card {
-  background: #FFFFFF;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
   padding: 40px;
@@ -532,7 +554,7 @@ section {
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 1.5px solid var(--color-border-gold);
-  background: #FAF8F5;
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .intro-catalog-img {
@@ -610,7 +632,7 @@ section {
    SERVIÇOS / 3 PILARES
    ============================================================ */
 .services-section {
-  background: linear-gradient(180deg, #F6F2EA 0%, #FAF8F5 100%);
+  background: transparent;
 }
 
 .services-grid {
@@ -620,10 +642,12 @@ section {
 }
 
 .service-card {
-  background: #FFFFFF;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-md);
   padding: 36px 28px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-gold);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -639,7 +663,7 @@ section {
 
 .service-card.featured {
   border: 2px solid var(--color-gold);
-  background: radial-gradient(circle at 90% 10%, rgba(197, 160, 89, 0.08) 0%, #FFFFFF 80%);
+  background: radial-gradient(circle at 90% 10%, rgba(197, 160, 89, 0.15) 0%, rgba(35, 15, 20, 0.88) 80%);
 }
 
 .service-card-top {
@@ -655,7 +679,7 @@ section {
   height: 52px;
   border-radius: 14px;
   background-color: rgba(197, 160, 89, 0.15);
-  color: var(--color-primary);
+  color: var(--color-gold-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -674,8 +698,8 @@ section {
   letter-spacing: 0.8px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background-color: #F1ECE3;
-  color: var(--color-primary);
+  background-color: rgba(197, 160, 89, 0.15);
+  color: #FFF7E9;
   border: 1px solid rgba(197, 160, 89, 0.25);
   white-space: nowrap;
 }
@@ -743,11 +767,13 @@ section {
    CATÁLOGOS DIGITAIS & PDF
    ============================================================ */
 .catalogs-section {
-  background-color: var(--color-bg-light);
+  background: transparent;
 }
 
 .catalogs-box {
-  background: #FFFFFF;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-lg);
   padding: 50px;
   border: 1px solid var(--color-border);
@@ -763,7 +789,8 @@ section {
 }
 
 .catalog-item {
-  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: var(--transition);
@@ -882,13 +909,13 @@ section {
    MONTE SEU NATAL (BUILDER INTERATIVO DE WHATSAPP)
    ============================================================ */
 .builder-section {
-  background: linear-gradient(180deg, #FAF8F5 0%, #F6F1E7 100%);
+  background: transparent;
 }
 
 .builder-card {
-  background: #FFFFFF;
-  border-radius: var(--radius-lg);
-  padding: 60px;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 2px solid var(--color-border-gold);
   box-shadow: var(--shadow-lg);
   max-width: 950px;
@@ -932,7 +959,7 @@ section {
   padding: 18px;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: #FAF8F5;
+  background: rgba(255, 255, 255, 0.05);
   transition: var(--transition);
   height: 100%;
 }
@@ -941,8 +968,8 @@ section {
   width: 22px;
   height: 22px;
   border-radius: 4px;
-  border: 1.5px solid #BCB5AA;
-  background-color: #FFFFFF;
+  border: 1.5px solid rgba(197, 160, 89, 0.5);
+  background-color: rgba(0, 0, 0, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -971,7 +998,7 @@ section {
 
 .checkbox-card input[type="checkbox"]:checked + .checkbox-card-inner {
   border-color: var(--color-gold);
-  background-color: rgba(197, 160, 89, 0.08);
+  background-color: rgba(197, 160, 89, 0.15);
   box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
 }
 
@@ -1021,16 +1048,16 @@ section {
   border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.95rem;
-  background-color: #FAF8F5;
-  color: var(--color-text-dark);
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #FFF7E9;
   transition: var(--transition);
 }
 
 .input-wrapper input:focus {
   outline: none;
   border-color: var(--color-gold);
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+  background-color: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
 }
 
 /* Custom Select Date */
@@ -1051,22 +1078,22 @@ section {
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 500;
-  background-color: #FAF8F5;
-  color: var(--color-text-dark);
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #FFF7E9;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .custom-select:hover {
   border-color: var(--color-gold);
-  background-color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0.65);
 }
 
 .custom-select:focus {
   outline: none;
   border-color: var(--color-gold);
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+  background-color: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
 }
 
 .select-chevron {
@@ -1084,14 +1111,14 @@ section {
 }
 
 .custom-select option {
-  background-color: #FFFFFF;
-  color: var(--color-text-dark);
+  background-color: #1A1416;
+  color: #FFF7E9;
   padding: 12px;
 }
 
 /* Preview da Mensagem */
 .message-preview-container {
-  background-color: #F3ECE1;
+  background-color: rgba(0, 0, 0, 0.45);
   border-radius: var(--radius-sm);
   border-left: 4px solid var(--color-gold);
   padding: 16px 20px;
@@ -1115,11 +1142,11 @@ section {
 
 .message-preview-body {
   font-size: 0.9rem;
-  color: #4A4641;
+  color: #FFF7E9;
   font-family: monospace;
   white-space: pre-wrap;
   line-height: 1.5;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
   padding: 12px 14px;
   border-radius: 6px;
 }
@@ -1142,24 +1169,32 @@ section {
    CONHEÇA MAIS DO NOSSO TRABALHO / INSTAGRAM
    ============================================================ */
 .portfolio-section {
-  background: linear-gradient(180deg, #F6F1E7 0%, #FAF8F5 100%);
+  background: transparent;
 }
 
 .portfolio-card {
-  background: #FFFFFF;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-gold);
   box-shadow: var(--shadow-md);
   padding: 50px;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 50px;
   align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .portfolio-visual {
   display: flex;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .instagram-frame {
@@ -1177,6 +1212,7 @@ section {
   color: #FFFFFF;
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .instagram-frame::before {
@@ -1193,13 +1229,18 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.2);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   backdrop-filter: blur(8px);
   width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
   z-index: 2;
 }
 
@@ -1267,7 +1308,7 @@ section {
    FAQ - PERGUNTAS FREQUENTES (ACCORDION)
    ============================================================ */
 .faq-section {
-  background: linear-gradient(180deg, #FAF8F5 0%, #F5ECE0 100%);
+  background: transparent;
 }
 
 .faq-accordion {
@@ -1279,9 +1320,11 @@ section {
 }
 
 .faq-item {
-  background: #FFFFFF;
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-gold);
   overflow: hidden;
   transition: var(--transition);
 }
@@ -1321,7 +1364,7 @@ section {
   overflow: hidden;
   transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
   padding: 0 28px;
-  background-color: #FAF8F5;
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
 .faq-item.active .faq-answer {
@@ -1488,10 +1531,12 @@ section {
    RODAPÉ
    ============================================================ */
 .site-footer {
-  background-color: #0C2318;
+  background-color: rgba(10, 8, 8, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--color-text-light);
   padding-top: 50px;
-  border-top: none;
+  border-top: 1px solid rgba(197, 160, 89, 0.2);
 }
 
 .footer-container {
@@ -1510,33 +1555,22 @@ section {
 
 .footer-logo {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 12px;
+  margin-bottom: 6px;
 }
 
-.footer-logo-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid var(--color-gold);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.footer-brand-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  transition: var(--transition);
 }
 
-.footer-logo .logo-accent {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--color-gold);
-}
-
-.footer-logo .logo-title {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: 1px;
+.footer-brand-logo-img:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .social-links {
@@ -1628,22 +1662,27 @@ section {
 }
 
 .whatsapp-tooltip {
-  background: #FFFFFF;
-  color: var(--color-text-dark);
+  background: rgba(18, 14, 16, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFF7E9;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
   font-size: 0.82rem;
-  border: 1px solid var(--color-border);
-  animation: fadeIn 0.5s ease;
+  border: 1px solid var(--color-border-gold);
   pointer-events: none;
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  white-space: nowrap;
 }
 
-@media (min-width: 768px) {
-  .whatsapp-tooltip {
-    display: block;
-  }
+.floating-whatsapp:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
 }
 
 .btn-whatsapp-bubble {
@@ -1742,6 +1781,11 @@ section {
     display: none;
   }
 
+  .brand-logo-img {
+    height: 46px;
+    max-width: 180px;
+  }
+
   .mobile-menu-btn {
     display: flex;
   }
@@ -1778,8 +1822,39 @@ section {
     padding: 30px 20px;
   }
 
+  .portfolio-card {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  .instagram-frame {
+    max-width: 290px;
+    height: 320px;
+    padding: 20px 16px;
+  }
+
+  .frame-badge {
+    font-size: 0.75rem;
+  }
+
+  .btn {
+    white-space: normal;
+  }
+
+  .btn-insta {
+    width: 100%;
+    font-size: 0.92rem;
+    padding: 13px 16px;
+    text-align: center;
+  }
+
   .footer-container {
     grid-template-columns: 1fr;
+  }
+
+  .footer-brand-logo-img {
+    height: 46px;
+    max-width: 190px;
   }
 
   .footer-bottom-content {
