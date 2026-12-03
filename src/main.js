@@ -77,13 +77,95 @@ export function gerarTextoMensagem(dados) {
   return texto;
 }
 
+function criarElemento(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+export function renderizarMensagemPreview(dados, container) {
+  const { servicos, nome, data, convidados } = dados;
+  const fragment = document.createDocumentFragment();
+
+  const greeting = criarElemento('p', 'preview-greeting');
+  if (nome) {
+    greeting.append('Olá, equipe LeTable! Meu nome é ');
+    greeting.append(criarElemento('strong', 'preview-accent', nome), '.');
+  } else {
+    greeting.textContent = 'Olá, equipe LeTable!';
+  }
+  fragment.append(greeting);
+
+  const intro = criarElemento('p', 'preview-intro');
+  intro.append('Gostaria de solicitar um orçamento para o ');
+  intro.append(criarElemento('strong', 'preview-brand', 'Natal LeTable'));
+  intro.append(' com interesse em:');
+  fragment.append(intro);
+
+  if (servicos.length > 0) {
+    const list = criarElemento('ul', 'preview-services-list');
+    servicos.forEach(servico => {
+      const item = criarElemento('li', 'preview-service-item');
+      const ornament = criarElemento('span', 'preview-service-ornament', '✦');
+      ornament.setAttribute('aria-hidden', 'true');
+      item.append(ornament, criarElemento('span', null, servico));
+      list.append(item);
+    });
+    fragment.append(list);
+  } else {
+    fragment.append(
+      criarElemento(
+        'p',
+        'preview-empty',
+        'Selecione acima os serviços de sua preferência para compor a mensagem.'
+      )
+    );
+  }
+
+  const metaGrid = criarElemento('div', 'preview-meta-grid');
+
+  const dateItem = criarElemento('div', 'preview-meta-item');
+  const dateIcon = criarElemento('i', 'fa-regular fa-calendar');
+  dateIcon.setAttribute('aria-hidden', 'true');
+  dateItem.append(
+    dateIcon,
+    criarElemento('span', 'preview-meta-label', 'Data prevista:'),
+    criarElemento('strong', 'preview-meta-value', data)
+  );
+  metaGrid.append(dateItem);
+
+  if (convidados) {
+    const guestsItem = criarElemento('div', 'preview-meta-item');
+    const guestsIcon = criarElemento('i', 'fa-solid fa-users');
+    guestsIcon.setAttribute('aria-hidden', 'true');
+    guestsItem.append(
+      guestsIcon,
+      criarElemento('span', 'preview-meta-label', 'Estimativa de convidados:'),
+      criarElemento('strong', 'preview-meta-value', convidados)
+    );
+    metaGrid.append(guestsItem);
+  }
+
+  fragment.append(metaGrid);
+
+  fragment.append(
+    criarElemento(
+      'p',
+      'preview-closing',
+      'Poderiam me enviar mais detalhes e disponibilidade de vagas? Aguardo retorno!'
+    )
+  );
+
+  container.replaceChildren(fragment);
+}
+
 export function atualizarMensagemPreview() {
   const previewElement = document.getElementById('messagePreviewText');
   if (!previewElement) return;
 
   const dados = obterDadosFormulario();
-  const mensagem = gerarTextoMensagem(dados);
-  previewElement.textContent = mensagem;
+  renderizarMensagemPreview(dados, previewElement);
 }
 
 export function enviarFormularioWhatsApp() {
