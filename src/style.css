@@ -528,6 +528,7 @@ section {
   color: var(--color-primary);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-style: italic;
   line-height: 1.35;
 }
 
@@ -552,15 +553,16 @@ section {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
-  padding: 44px;
+  padding: 24px 16px;
   max-width: 1080px;
   margin: 0 auto;
   box-shadow: var(--shadow-md);
   position: relative;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 24px;
   align-items: center;
+  text-align: center;
 }
 
 .intro-media {
@@ -572,7 +574,7 @@ section {
 .intro-media-frame {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
@@ -583,8 +585,9 @@ section {
 .intro-catalog-img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 4/5;
   object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -613,7 +616,7 @@ section {
 }
 
 .intro-body {
-  text-align: left;
+  text-align: center;
 }
 
 .intro-body .section-tag {
@@ -622,7 +625,7 @@ section {
 
 .intro-title {
   font-family: var(--font-serif);
-  font-size: 2.25rem;
+  font-size: 1.7rem;
   color: var(--color-primary);
   margin-bottom: 18px;
   line-height: 1.2;
@@ -650,9 +653,175 @@ section {
 .intro-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 12px;
   margin-top: 24px;
+  justify-content: center;
+}
+
+.intro-actions .btn {
+  width: 100%;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.experience-grid .experience-section {
+  padding: 0;
+}
+
+.experience-grid .container {
+  max-width: none;
+  padding: 0;
+}
+
+.experience-section {
+  padding: 0;
+  background: transparent;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+}
+
+.experience-section-reversed .experience-media {
+  order: 0;
+}
+
+.experience-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.experience-grid-image {
+  aspect-ratio: 4 / 5;
+}
+
+.experience-content .section-tag {
+  margin-bottom: 8px;
+}
+
+.experience-content .section-title {
+  margin-bottom: 18px;
+}
+
+.experience-content p {
+  margin-bottom: 14px;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.experience-content .experience-prompt {
+  color: var(--color-gold-light);
+  font-weight: 600;
+}
+
+.experience-content .btn {
+  width: 100%;
+  margin-top: 8px;
+  white-space: normal;
+}
+
+@media (min-width: 993px) {
+  .intro-card {
+    grid-template-columns: 0.9fr 1.1fr;
+    padding: 44px;
+    gap: 40px;
+    text-align: left;
+  }
+
+  .intro-body {
+    text-align: left;
+  }
+
+  .intro-title {
+    font-size: 2.25rem;
+  }
+
+  .intro-actions {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .intro-actions .btn {
+    width: auto;
+  }
+
+  .intro-media-frame {
+    max-width: 420px;
+  }
+
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .experience-grid .experience-section,
+  .experience-grid .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .experience-grid .experience-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .experience-grid .experience-section-reversed .experience-media {
+    order: 0;
+  }
+
+  .experience-grid .experience-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .experience-grid .experience-content .btn {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .experience-section-reversed .experience-media {
+    order: 2;
+  }
+
+  .experience-content .btn {
+    width: auto;
+  }
 }
 
 /* ============================================================
@@ -664,7 +833,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
 
@@ -691,6 +860,25 @@ section {
 .service-card.featured {
   border: 2px solid var(--color-gold);
   background: radial-gradient(circle at 90% 10%, rgba(197, 160, 89, 0.15) 0%, rgba(35, 15, 20, 0.88) 80%);
+}
+
+.service-image-frame {
+  margin: -36px -28px 26px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.service-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.035);
 }
 
 .service-card-top {
@@ -760,7 +948,15 @@ section {
   font-size: 0.95rem;
   color: var(--color-text-muted);
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
+}
+
+.service-prompt {
+  color: var(--color-gold-light);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  margin: 4px 0 20px;
 }
 
 .service-perks {
@@ -931,6 +1127,76 @@ section {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.85);
   margin: 0;
+}
+
+/* ============================================================
+   EXPERIÊNCIAS PERSONALIZADAS
+   ============================================================ */
+.personalized-section {
+  background: transparent;
+}
+
+.personalized-card {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 46px;
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  background: rgba(22, 16, 18, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+}
+
+.personalized-copy {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.personalized-copy .section-title {
+  margin-bottom: 12px;
+}
+
+.personalized-description {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.personalized-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+
+.personalized-services-grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 74px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-dark);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.personalized-services-grid li i {
+  margin-top: 3px;
+  color: var(--color-gold-light);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.personalized-cta {
+  align-self: center;
 }
 
 /* ============================================================
@@ -1494,6 +1760,14 @@ section {
   margin-bottom: 28px;
 }
 
+.closing-signature {
+  margin-top: 20px;
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
 .closing-contacts {
   display: flex;
   flex-direction: column;
@@ -1748,25 +2022,6 @@ section {
    RESPONSIVIDADE (MOBILE & TABLET)
    ============================================================ */
 @media (max-width: 992px) {
-  .intro-card {
-    grid-template-columns: 1fr;
-    padding: 30px 24px;
-    gap: 30px;
-    text-align: center;
-  }
-
-  .intro-body {
-    text-align: center;
-  }
-
-  .intro-actions {
-    justify-content: center;
-  }
-
-  .intro-media-frame {
-    max-width: 380px;
-  }
-
   .closing-card-layout {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1789,6 +2044,10 @@ section {
     grid-template-columns: 1fr;
     max-width: 550px;
     margin: 0 auto;
+  }
+
+  .personalized-card {
+    padding: 32px 24px;
   }
 
   .catalogs-grid {
@@ -1854,20 +2113,9 @@ section {
     font-size: 1.9rem;
   }
 
-  .intro-card {
+  .personalized-card {
     padding: 24px 16px;
-  }
-
-  .intro-title {
-    font-size: 1.7rem;
-  }
-
-  .intro-actions {
-    flex-direction: column;
-  }
-
-  .intro-actions .btn {
-    width: 100%;
+    gap: 24px;
   }
 
   .closing-info-box .closing-title {

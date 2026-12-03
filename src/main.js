@@ -90,7 +90,7 @@ export function enviarFormularioWhatsApp() {
   const dados = obterDadosFormulario();
   
   if (dados.servicos.length === 0) {
-    alert("Por favor, selecione pelo menos um dos serviços (Louças, Ambientação ou Ceia).");
+    alert("Por favor, selecione pelo menos um serviço para a sua celebração.");
     return;
   }
 
